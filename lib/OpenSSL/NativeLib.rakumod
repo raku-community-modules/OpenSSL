@@ -5,19 +5,19 @@ BEGIN my %libraries = Rakudo::Internals::JSON.from-json: %?RESOURCES<libraries.j
 sub ssl-lib is export {
     state $lib = $*DISTRO.is-win
         ?? dll-resource('ssleay32.dll')
-        !! $*VM.platform-library-name(%libraries<ssl>.IO).Str;
+        !! $*VM.platform-library-name(%libraries<ssl>.IO, :version(v3)).Str;
 }
 
 sub gen-lib is export {
     state $lib = $*DISTRO.is-win
         ?? dll-resource('libeay32.dll')
-        !! $*VM.platform-library-name(%libraries<ssl>.IO).Str;
+        !! $*VM.platform-library-name(%libraries<ssl>.IO, :version(v3)).Str;
 }
 
 sub crypto-lib is export {
     state $lib = $*DISTRO.is-win
         ?? dll-resource('libeay32.dll')
-        !! $*VM.platform-library-name(%libraries<crypto>.IO).Str;
+        !! $*VM.platform-library-name(%libraries<crypto>.IO, :version(v3)).Str;
 }
 
 # Windows only
